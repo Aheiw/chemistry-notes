@@ -27,13 +27,13 @@ title: 二、IA、IIA 金属及其化合物
 >   - [[#（2）与其他非金属氧化物的反应|（2）与其他非金属氧化物的反应]]
 >   - [[#※ $\color{#1a73e8}{\text{MgO}\text{、}\text{CaO}\text{、}\text{BaO}\text{、}\text{Al}_2\text{O}_3}$ <span style="color: #1a73e8">与水的反应（工艺流程）</span>|※ MgO 等与水的反应（工艺流程）]]
 > - [[#3、碳酸盐、碳酸氢盐 $\text{Na}_2\text{CO}_3$（苏打）、$\text{NaHCO}_3$（小苏打）|3、碳酸盐、碳酸氢盐]]
->   - [[#☆（1）5 组对比]]
+>   - [[#<span style="color: #d93025">☆（1）5 组对比</span>|☆（1）5 组对比]]
 >   - [[#【政哥补充】碱金属、碱土金属盐的溶解过程|碱金属、碱土金属盐的溶解过程]]
 >   - [[#（2）一种试剂鉴别 $\text{Na}_2\text{CO}_3$、$\text{NaHCO}_3$|（2）一种试剂鉴别]]
 > - [[#4、工业相关反应]]
 >   - [[#（1）侯氏制碱法（本质：离子浓度过剩时，优先析出 **$S$ 小** 的物质）|（1）侯氏制碱法]]
 >   - [[#（2）工业制取单质]]
->   - [[#★（3）硬水软化]]
+>   - [[#<span style="color: #d93025">★</span>（3）硬水软化|★（3）硬水软化]]
 
 元素周期表 IA 族包括 $\text{Li}$、$\text{Na}$、$\text{K}$、$\text{Rb}$、$\text{Cs}$、$\text{Fr}$（锂、钠、钾、铷、铯、钫）六种元素，这些金属的氢氧化物都是强碱，故称该族元素为 **碱** 金属。IIA 族包括 $\text{Be}$、$\text{Mg}$、$\text{Ca}$、$\text{Sr}$、$\text{Ba}$、$\text{Ra}$（铍、镁、钙、锶、钡、镭）六种元素，$\text{Ca}$、$\text{Sr}$、$\text{Ba}$ 的氧化物性质介于“碱性的”碱金属氧化物和“土性的”氧化铝之间，故称 IIA 族元素为 **碱土** 金属。IA、IIA 元素均以 **矿物**（<span style="color: #d93025">无游离态</span>）形式存在于地壳中。
 
@@ -225,7 +225,7 @@ $$\text{MgCl}_2\cdot 6\text{H}_2\text{O} + 6\text{SOCl}_2 \xlongequal{\Delta} \t
 - 化学沉淀法（加入 **$\text{CO}_3^{2-}$、$\text{F}^-$** 等离子，<span style="color: #d93025">生成</span> $\color{#d93025}{\text{CaF}_2\downarrow\text{、}\text{MgF}_2\downarrow}$）
 - 离子交换法：阳离子 $\to$ **$\text{H}^+/\text{Na}^+$**（如 1 个 $\text{Ca}^{2+}$ 或 $\text{Mg}^{2+}$ 换 <span style="color: #d93025">2 个</span> $\color{#d93025}{\text{H}^+}$），（阴离子 $\to$ **$\text{OH}^-$**，如 1 个 $\text{SO}_4^{2-}$ 换 <span style="color: #d93025">2 个</span> $\color{#d93025}{\text{OH}^-}$），满足 **电荷** 守恒规律。
 
-相关例题：[[01 IA-IIIA 金属元素及其化合物-例题#例：（2019 新课标 III）离子交换法净化水过程如图所示|离子交换法净化水例题]]
+相关例题：[[01 IA-IIIA 金属元素及其化合物-例题#例：（2019 新课标 III）离子交换法净化水过程如图所示。下列说法中错误的是（　　）|离子交换法净化水例题]]
 
 ---
 
