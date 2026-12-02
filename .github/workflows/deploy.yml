@@ -1,4 +1,4 @@
-name: Publish biology knowledge base
+name: Publish chemistry knowledge base
 on:
   push:
     branches: [main]
