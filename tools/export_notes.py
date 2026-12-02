@@ -5,6 +5,14 @@ from datetime import datetime
 
 PROJECT = Path(__file__).resolve().parents[1]
 PREFIX = 'Aheiw/化学/'
+MODULE_DIR_MAP = {
+    '模块一 氧化还原反应': '01 模块一 氧化还原反应',
+    '模块二 离子反应': '02 模块二 离子反应',
+    '模块三 元素化学': '03 模块三 元素化学',
+    '模块四 物质结构、周期表、周期律': '04 模块四 物质结构、周期表、周期律',
+    '模块五 阿伏伽德罗常数': '05 模块五 阿伏伽德罗常数',
+    '模块六 基础无机课本实验': '06 模块六 基础无机课本实验',
+}
 
 
 def parse_frontmatter(meta_text):
@@ -122,6 +130,8 @@ def export(source):
         rel = p.relative_to(source)
         if any(part.startswith('.') for part in rel.parts):
             continue
+        if rel.parts and rel.parts[0] in MODULE_DIR_MAP:
+            rel = Path(MODULE_DIR_MAP[rel.parts[0]], *rel.parts[1:])
         if p.name == '00 化学知识库.md':
             rel = Path('index.md')
         if p.suffix == '.md':
@@ -156,6 +166,9 @@ def export(source):
             raise ValueError('Invalid export path')
         if stale.is_file() and hashlib.sha256(stale.read_bytes()).hexdigest() == old[rel]:
             stale.unlink()
+    for d in sorted((p for p in dest.rglob('*') if p.is_dir()), key=lambda x: len(x.parts), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
     for rel, data in files.items():
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)
