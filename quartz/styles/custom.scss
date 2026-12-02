@@ -40,29 +40,6 @@ th { background: var(--highlight); }
   }
 }
 
-article u {
-  text-decoration: none;
-  border-bottom: 1.5px solid var(--secondary);
-  padding: 0 0.2em;
-  margin: 0 0.1em;
-  font-weight: 600;
-}
-
-article[data-cloze="masked"] u {
-  color: transparent;
-  background: var(--highlight);
-  border-radius: 3px 3px 0 0;
-  cursor: pointer;
-  user-select: none;
-  transition: color 0.15s ease, background 0.15s ease;
-
-  &.revealed {
-    color: var(--secondary);
-    background: transparent;
-    user-select: text;
-  }
-}
-
 @media (max-width: 800px) {
   article { font-size: 16px; }
   table { font-size: 0.88rem; }
