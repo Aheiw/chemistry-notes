@@ -1,16 +1,47 @@
+const LEFT_KEY = "quartz-left-collapsed"
+
+function applyLeftState(collapsed: boolean) {
+  if (collapsed) {
+    document.documentElement.setAttribute("data-left-collapsed", "true")
+  } else {
+    document.documentElement.removeAttribute("data-left-collapsed")
+  }
+}
+
 function setupStudyToolbar() {
   const article = document.querySelector("article")
   if (!article) return
 
   document.querySelectorAll(".chem-study-toolbar").forEach((el) => el.remove())
 
-  const callouts = Array.from(article.querySelectorAll<HTMLElement>(".callout.is-collapsible"))
-  const clozes = Array.from(article.querySelectorAll<HTMLElement>("u"))
+  const savedCollapsed = localStorage.getItem(LEFT_KEY) === "true"
+  applyLeftState(savedCollapsed)
 
-  if (callouts.length === 0 && clozes.length === 0) return
+  const callouts = Array.from(article.querySelectorAll<HTMLElement>(".callout.is-collapsible"))
 
   const toolbar = document.createElement("div")
   toolbar.className = "chem-study-toolbar"
+
+  const btnSidebar = document.createElement("button")
+  btnSidebar.type = "button"
+  btnSidebar.className = "chem-study-btn chem-sidebar-toggle"
+
+  const syncSidebarLabel = () => {
+    const collapsed = document.documentElement.getAttribute("data-left-collapsed") === "true"
+    btnSidebar.textContent = collapsed ? "展开目录栏" : "收起目录栏"
+    btnSidebar.setAttribute("aria-pressed", collapsed ? "true" : "false")
+  }
+  syncSidebarLabel()
+
+  btnSidebar.addEventListener("click", () => {
+    const collapsed = document.documentElement.getAttribute("data-left-collapsed") === "true"
+    const next = !collapsed
+    applyLeftState(next)
+    localStorage.setItem(LEFT_KEY, next ? "true" : "false")
+    syncSidebarLabel()
+  })
+
+  toolbar.appendChild(btnSidebar)
 
   if (callouts.length > 0) {
     const btnAns = document.createElement("button")
@@ -44,41 +75,6 @@ function setupStudyToolbar() {
     }
 
     toolbar.appendChild(btnAns)
-  }
-
-  if (clozes.length > 0) {
-    const btnCloze = document.createElement("button")
-    btnCloze.type = "button"
-    btnCloze.className = "chem-study-btn"
-
-    const syncClozeLabel = () => {
-      const masked = article.getAttribute("data-cloze") === "masked"
-      btnCloze.textContent = masked ? "显示填空答案" : "开启背诵遮罩"
-      btnCloze.setAttribute("aria-pressed", masked ? "true" : "false")
-    }
-    syncClozeLabel()
-
-    btnCloze.addEventListener("click", () => {
-      const masked = article.getAttribute("data-cloze") === "masked"
-      if (masked) {
-        article.removeAttribute("data-cloze")
-        clozes.forEach((u) => u.classList.remove("revealed"))
-      } else {
-        article.setAttribute("data-cloze", "masked")
-        clozes.forEach((u) => u.classList.remove("revealed"))
-      }
-      syncClozeLabel()
-    })
-
-    for (const u of clozes) {
-      u.addEventListener("click", () => {
-        if (article.getAttribute("data-cloze") === "masked") {
-          u.classList.toggle("revealed")
-        }
-      })
-    }
-
-    toolbar.appendChild(btnCloze)
   }
 
   article.prepend(toolbar)

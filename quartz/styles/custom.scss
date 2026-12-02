@@ -40,6 +40,50 @@ th { background: var(--highlight); }
   }
 }
 
+.chem-sidebar-toggle {
+  display: none;
+}
+
+@media (min-width: 801px) {
+  .chem-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  html[data-left-collapsed="true"] .page > #quartz-body {
+    & .sidebar.left {
+      display: none !important;
+    }
+
+    & .center {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1200px) {
+  html[data-left-collapsed="true"] .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      "grid-header"
+      "grid-center"
+      "grid-sidebar-right"
+      "grid-footer" !important;
+  }
+}
+
+@media (min-width: 1201px) {
+  html[data-left-collapsed="true"] .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr) 320px !important;
+    grid-template-areas:
+      "grid-header grid-sidebar-right"
+      "grid-center grid-sidebar-right"
+      "grid-footer grid-sidebar-right" !important;
+  }
+}
+
 @media (max-width: 800px) {
   article { font-size: 16px; }
   table { font-size: 0.88rem; }
